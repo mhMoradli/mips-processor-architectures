@@ -1,0 +1,17 @@
+C00A  // Addi 10       -> R0 = R0 + 10 
+8201  // MoveTo R1     -> R1 = R0      
+C005  // Addi 5        -> R0 = R0 + 5  
+8401  // MoveTo R2     -> R2 = R0      
+10A0  // Store 0x0A0   -> M[0x0A0] = R0
+D005  // Subi 5        -> R0 = R0 - 5 
+4209  // BranchZ R1, 9 -> if(R0-R1==0) 
+C001  // Addi 1        -> R0 = R0 + 1  
+8080  // Nop           -> No Operation 
+00A0  // Load 0x0A0    -> R0 = M[0x0A0] 
+E007  // Andi 7        -> R0 = R0 AND 7 
+200B  // Jump 0x00B    -> PC = 0x00B    
+
+
+
+
+
