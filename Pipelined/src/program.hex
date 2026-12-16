@@ -1,0 +1,31 @@
+E0    // [Address 0x00]: LDI -> Load DI = 00000 (select AC0 for memory instructions + unconditional jump)
+00    // [Address 0x01]: LDA upper byte -> Opcode 000 (load from memory)
+20    // [Address 0x02]: LDA lower byte -> Address 0x0020 (load Memory[0x20] into AC0)
+E8    // [Address 0x03]: LDI -> Load DI = 01000 (change target accumulator to AC1)
+00    // [Address 0x04]: LDA upper byte -> Opcode 000
+21    // [Address 0x05]: LDA lower byte -> Address 0x0021 (load Memory[0x21] into AC1)
+91    // [Address 0x06]: ADR -> Register instruction: AC0 = AC0 + AC1 (test accumulator addition)
+A1    // [Address 0x08]: ANR -> Register instruction: AC0 = AC0 & AC1 (test logical AND)
+BC    // [Address 0x09]: ORR -> Register instruction: AC3 = AC3 | AC0 (test logical OR)
+E0    // [Address 0x0A]: LDI -> Load DI = 00000 (restore target accumulator to AC0)
+20    // [Address 0x0B]: STA upper byte -> Opcode 001 (store to memory)
+22    // [Address 0x0C]: STA lower byte -> Address 0x0022 (store AC0 into Memory[0x22])
+40    // [Address 0x0D]: ADA upper byte -> Opcode 010 (add memory data)
+21    // [Address 0x0E]: ADA lower byte -> Address 0x0021 (AC0 = AC0 + Memory[0x21])
+60    // [Address 0x0F]: ANA upper byte -> Opcode 011 (AND with memory data)
+20    // [Address 0x10]: ANA lower byte -> Address 0x0020 (AC0 = AC0 & Memory[0x20])
+E0    // [Address 0x11]: LDI -> Load DI = 00000 (configure unconditional jump)
+C0    // [Address 0x12]: JMP upper byte -> Opcode 110 (jump to address 0x0016)
+16    // [Address 0x13]: JMP lower byte -> Destination address 0x0016
+80    // [Address 0x14]: NOP/MVR AC0, AC0 -> No-operation instruction (not executed if the jump succeeds)
+80    // [Address 0x15]: NOP/MVR AC0, AC0 -> No-operation instruction
+E4    // [Address 0x16]: LDI -> Load DI = 00100 (configure conditional jump on Z = 1)
+C0    // [Address 0x17]: JMP upper byte -> Opcode 110 (conditional jump to 0x001B)
+1B    // [Address 0x18]: JMP lower byte -> Destination address 0x001B
+C0    // [Address 0x19]: JMP upper byte (infinite loop if the conditional jump fails)
+19    // [Address 0x1A]: JMP lower byte
+80    // [Address 0x1B]: MVR AC0, AC0 -> Indicates successful program completion
+
+
+
+

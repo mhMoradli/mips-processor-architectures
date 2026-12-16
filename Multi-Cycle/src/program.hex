@@ -1,0 +1,14 @@
+2080A //ADDI R1, R0, 10
+21005 //ADDI R2, R0, 5
+01940 //ADD R3, R1, R2
+4980F // STM R3, address(0 + 15)
+4600F // LDM R4, address(0 + 15)
+0AC60 // SUB R5, R4, R3
+53002 // BZ 2
+23063 // ADDI R6, R0, 99
+23001 //ADDI R6, R0, 1
+70000 // JUMP 0
+
+
+
+
