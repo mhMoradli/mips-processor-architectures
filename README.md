@@ -1,37 +1,56 @@
 # MIPS Processor Architectures
 
-Three processors, written in Verilog, for the Computer Architecture course at K. N. Toosi University of Technology: a single-cycle one, a multi-cycle one and a pipelined one. They were built one after another as the course's three projects, and each folder has its own README, source, testbenches and a report.
-
-A warning before you go looking for a shared design: the three are not the same processor. The instructor gave a different instruction set for each project, so these aren't one CPU implemented three ways. What you can compare is the *style* of implementation, how the same kind of problem (fetch, decode, execute, remember the result) gets organized when you spend one cycle on it, several cycles, or overlap them. And despite the repo name, none of them is real MIPS. The course called them that, and the datapath ideas are MIPS-like, but that's as far as it goes.
+Three processors in Verilog, built as the projects of the Computer Architecture course at K. N. Toosi University of Technology: single-cycle, multi-cycle and pipelined. Each one has its own instruction set from the instructor, so they aren't one CPU implemented three ways, and "MIPS" is just what the course called them. What you can compare is the implementation style.
 
 | | Single-Cycle | Multi-Cycle | Pipelined |
 |---|---|---|---|
 | Data width | 16-bit | 8-bit | 8-bit |
-| Instructions | 16 instructions, all 16 bits | 19-bit, five formats | 8 or 16 bits, mixed |
-| Registers | 8 × 16-bit, `R0` is the accumulator | 8 × 8-bit, `r0` is always zero | 4 accumulators, plus a direction register |
-| Memory | 4K × 16 each, separate instruction and data | 4096-word instruction memory, 256-byte data memory | 8192 × 8-bit data, 13-bit addresses |
-| Cycles per instruction | 1 | 3 to 5 | 1 once the pipeline is full, with stalls on hazards |
-| Interesting bit | everything happens in one clock period | a five-state controller decides what the datapath does each cycle | hazard detection, forwarding, and jumps decided in decode |
+| Instructions | 16, all 16 bits | 19 bits, five formats | 8 or 16 bits, mixed |
+| Registers | 8 × 16-bit, `R0` is the accumulator | 8 × 8-bit, `r0` is always 0 | 4 accumulators and a direction register |
+| Cycles per instruction | 1 | 3 to 5 | 1 once full, stalls on hazards |
+| Interesting bit | everything in one clock period | a five-state controller | hazard detection and forwarding |
 
-## Where to look
+## [Single-Cycle](Single-Cycle)
 
-[`Single-Cycle/`](Single-Cycle) is the simplest and the place to start if you want to see the basic datapath. [`Multi-Cycle/`](Multi-Cycle) breaks execution into states and reuses hardware between them. [`Pipelined/`](Pipelined) is the longest and the least conventional of the three: instructions are one or two bytes, and a separate register (`DI`) decides which accumulator memory instructions use and what kind of jump a `JMP` is.
+<table>
+<tr>
+<td width="50%"><img src="Single-Cycle/docs/datapath.png" alt="Single-cycle datapath"></td>
+<td width="50%"><img src="Single-Cycle/simulation/17_cycle07_branchz_pc_waveform.png" alt="PC jumping from 6 to 9 on a taken branch"></td>
+</tr>
+<tr>
+<td align="center"><sub>Datapath</sub></td>
+<td align="center"><sub>A taken <code>BranchZ</code>: the PC goes from 6 straight to 9</sub></td>
+</tr>
+</table>
 
-Every folder is laid out the same way:
+## [Multi-Cycle](Multi-Cycle)
 
-```
-src/          the Verilog design
-testbench/    a testbench for each module, plus one for the whole processor
-simulation/   waveform and log screenshots from the runs
-docs/         the instructor's specification and my report
-```
+<table>
+<tr>
+<td width="50%"><img src="Multi-Cycle/docs/datapath.png" alt="Multi-cycle datapath (reference figure)"></td>
+<td width="50%"><img src="Multi-Cycle/simulation/01_alu_tb_waveform.png" alt="ALU testbench waveform"></td>
+</tr>
+<tr>
+<td align="center"><sub>Datapath (a reference figure, not this exact design)</sub></td>
+<td align="center"><sub>ALU testbench: add, subtract, carry, zero and AND</sub></td>
+</tr>
+</table>
 
-The report in each `docs/` folder is a translation. The original handouts and the reports I handed in are in Persian, and I redid them in English for this repo, so the English text follows the Persian one closely and isn't a fresh write-up.
+## [Pipelined](Pipelined)
 
-## Running anything
+<table>
+<tr>
+<td width="50%"><img src="Pipelined/docs/datapath.png" alt="Pipelined datapath (reference figure)"></td>
+<td width="50%"><img src="Pipelined/simulation/01_alu_tb_waveform.png" alt="ALU testbench waveform"></td>
+</tr>
+<tr>
+<td align="center"><sub>Datapath (a reference figure, not this exact design)</sub></td>
+<td align="center"><sub>ALU testbench: add with and without carry, AND, OR, move</sub></td>
+</tr>
+</table>
 
-The waveforms and screenshots all come from ModelSim, so that's what everything has been tried with. In each project, compile the files in `src/` together with the testbench you want and simulate the top-level testbench. The programs are loaded from a `program.hex` file at the start of the simulation, so keep it in the simulator's working directory. Each project's own README has the specifics, including the module and testbench names and the test program that gets executed.
+## Layout and running
 
-## Author
+Every folder has `src/`, `testbench/`, `simulation/` (ModelSim screenshots) and `docs/` (the specification and my report, translated from Persian). Compile `src/` with the testbench you want in ModelSim and simulate the top-level one; programs load from `program.hex`, so keep it in the working directory. Each folder's README has the details.
 
-Mohammadhossein Moradli, built during my bachelor's degree.
+Mohammadhossein Moradli, bachelor's degree project work.
